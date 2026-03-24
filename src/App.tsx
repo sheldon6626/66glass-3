@@ -51,6 +51,8 @@ export default function App() {
               <button 
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="text-slate-600 hover:text-slate-900 focus:outline-none"
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMenuOpen}
               >
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -104,7 +106,7 @@ export default function App() {
                   Get a Free Quote
                   <ChevronRight className="ml-2 h-5 w-5" />
                 </a>
-                <a href="https://wa.me/1234567890" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-md text-white bg-green-500 hover:bg-green-600 transition-colors shadow-lg shadow-green-500/30">
+                <a href="https://wa.me/1234567890" target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp" className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-md text-white bg-green-500 hover:bg-green-600 transition-colors shadow-lg shadow-green-500/30">
                   <MessageCircle className="mr-2 h-5 w-5" />
                   WhatsApp Us
                 </a>

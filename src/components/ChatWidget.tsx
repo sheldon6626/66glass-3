@@ -86,6 +86,7 @@ export default function ChatWidget() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(true)}
+              aria-label="Open live chat"
               className="w-14 h-14 bg-blue-600 rounded-full shadow-xl flex items-center justify-center text-white hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
             >
               <MessageSquare className="w-6 h-6" />
@@ -125,6 +126,7 @@ export default function ChatWidget() {
                 </div>
                 <button 
                   onClick={() => setIsOpen(false)}
+                  aria-label="Close live chat"
                   className="text-blue-100 hover:text-white transition-colors focus:outline-none p-1"
                 >
                   <X className="w-5 h-5" />
