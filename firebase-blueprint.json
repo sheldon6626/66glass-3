@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A glass product offered by 66glass.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Product name" },
+        "description": { "type": "string", "description": "Product description" },
+        "category": { "type": "string", "description": "Product category (e.g., Tempered, Laminated)" },
+        "imageUrl": { "type": "string", "description": "URL of the product image" },
+        "features": { "type": "array", "items": { "type": "string" }, "description": "List of product features" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "imageUrl"]
+    },
+    "Blog": {
+      "title": "Blog Post",
+      "description": "A blog post or news article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Blog title" },
+        "content": { "type": "string", "description": "Blog content (HTML or Markdown)" },
+        "author": { "type": "string", "description": "Author name" },
+        "imageUrl": { "type": "string", "description": "Featured image URL" },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Tags for the blog post" },
+        "seoTitle": { "type": "string", "description": "SEO Title" },
+        "seoDescription": { "type": "string", "description": "SEO Description" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "author"]
+    },
+    "SeoConfig": {
+      "title": "SEO Configuration",
+      "description": "SEO settings for a specific page.",
+      "type": "object",
+      "properties": {
+        "page": { "type": "string", "description": "Page identifier (e.g., 'home', 'about')" },
+        "title": { "type": "string", "description": "Meta title" },
+        "description": { "type": "string", "description": "Meta description" },
+        "keywords": { "type": "string", "description": "Meta keywords" },
+        "ogImage": { "type": "string", "description": "Open Graph image URL" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["page", "title", "description"]
+    },
+    "ImageAsset": {
+      "title": "Image Asset",
+      "description": "An image uploaded to the gallery.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "description": "Image URL" },
+        "altText": { "type": "string", "description": "Alternative text for the image" },
+        "category": { "type": "string", "description": "Image category (e.g., 'factory', 'projects')" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "altText"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Collection of products."
+    },
+    "blogs": {
+      "schema": "Blog",
+      "description": "Collection of blog posts."
+    },
+    "seo": {
+      "schema": "SeoConfig",
+      "description": "Collection of SEO configurations."
+    },
+    "images": {
+      "schema": "ImageAsset",
+      "description": "Collection of image assets."
+    }
+  }
+}
